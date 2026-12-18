@@ -1,0 +1,22 @@
+# The orqestrai label trigger: an issue labelled `orq` is queued on orq-server (neil198, over
+# Tailscale); orq watch there makes it a task and comments its id. See orqestrai's README,
+# "GitHub trigger".
+name: orq
+on:
+  issues:
+    types: [labeled]
+permissions: {}
+jobs:
+  orq:
+    if: github.event.label.name == 'orq'
+    permissions:
+      contents: read
+      issues: write # the comment that the issue is queued
+    uses: saculo/orqestrai/.github/workflows/issue-labeled.yml@v0.10.0
+    with:
+      orq-version: 0.10.0
+      trigger-url: ${{ vars.ORQ_TRIGGER_URL }}
+    secrets:
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+      ORQ_TRIGGER_TOKEN: ${{ secrets.ORQ_TRIGGER_TOKEN }}
