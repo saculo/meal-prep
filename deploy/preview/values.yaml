@@ -1,0 +1,4 @@
+# Set by orqestrai-infra's previews ApplicationSet for each open pull request.
+pr: "0"       # the PR's number
+sha: "local"  # its head commit: the images are tagged pr-<pr>-<sha>
+host: meal-prep-preview # the tailnet name: http://<host>.<tailnet>.ts.net

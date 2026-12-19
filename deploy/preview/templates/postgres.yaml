@@ -1,0 +1,12 @@
+# The preview's own Postgres (CloudNativePG, installed by orqestrai-infra), empty, deleted with
+# the preview. The services get one schema and one role each (DESIGN.md: Data).
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: db
+spec:
+  instances: 1
+  storage: { size: 1Gi }
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 256Mi }

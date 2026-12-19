@@ -1,0 +1,5 @@
+# The preview's own namespace, so closing the PR deletes everything in it.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .Release.Namespace }}

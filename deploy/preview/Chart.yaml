@@ -1,0 +1,4 @@
+apiVersion: v2
+name: meal-prep-preview
+description: A pull request's preview, deployed by orqestrai-infra (one per open PR).
+version: 0.1.0
